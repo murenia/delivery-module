@@ -1,5 +1,5 @@
 import pytest
-from old_delivery import calc_delivery, calculate, format_result
+from calculator import calc_delivery, calculate, format_result
 
 
 @pytest.mark.parametrize(
@@ -47,6 +47,8 @@ def test_unknown_delivery_type_fallbacks_to_standard():
         {"weight": 5},
         {"distance": -1, "weight": 5},
         {"distance": 10, "weight": -0.5},
+        {"distance": "10", "weight": 5},
+        {"distance": True, "weight": 5},
     ],
 )
 def test_validation_returns_none(invalid_input):
